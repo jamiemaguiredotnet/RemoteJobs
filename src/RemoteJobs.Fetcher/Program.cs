@@ -7,6 +7,12 @@ using RemoteJobs.Fetcher.Models;
 using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
 http.DefaultRequestHeaders.UserAgent.ParseAdd("RemoteJobsFetcher/1.0");
 
+if (args.Contains("--compare-snippets"))
+{
+    await SnippetComparison.RunAsync(http);
+    return;
+}
+
 IJobSourceAdapter[] adapters =
 [
     new RemoteOkAdapter(),
