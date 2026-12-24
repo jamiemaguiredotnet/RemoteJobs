@@ -166,6 +166,22 @@ src/RemoteJobs.Fetcher/bin/Debug/net9.0/wwwroot/stats.html   (copied automatical
 Everything the site needs lives in that one `wwwroot` folder. Copy it anywhere, or point a
 static host at it directly.
 
+### Compare short descriptions with the full text
+
+```sh
+dotnet run --project src/RemoteJobs.Fetcher -- --compare-snippets
+```
+
+This runs the same explicit-remote rule on each title with the first 500
+characters and then with the full description. It reports how often the
+classification changes, including cases where a later office requirement
+overrides an early remote mention.
+
+The free sample from The [Jobs API](https://thejobsapi.com/) covers 500 US
+jobs across occupations. It refreshes daily at midnight UTC and needs no key.
+This checks the classifier before the .NET filter. It skips the board fetches
+and leaves `jobs.json` and `stats.json` untouched.
+
 ### Scheduling it (Windows Task Scheduler)
 
 First publish a self-contained build so you're not depending on `dotnet run`/the SDK being
